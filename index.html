@@ -258,14 +258,14 @@
 
     @media (min-width: 960px) {
       .polaroid-grid {
-        grid-template-columns: repeat(3, 1fr);
-        max-width: 1020px;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 760px;
       }
       .polaroid-card:nth-child(odd) {
-        transform: rotate(-1.6deg);
+        transform: rotate(-1.4deg);
       }
       .polaroid-card:nth-child(even) {
-        transform: rotate(1.5deg);
+        transform: rotate(1.4deg);
       }
       .polaroid-card:hover {
         transform: rotate(0deg) translateY(-4px);
@@ -300,20 +300,13 @@
       aspect-ratio: 4 / 4.2;
       border-radius: 10px;
       overflow: hidden;
-      background: #fef3c7;
-      border: 2px dashed rgba(146, 64, 14, 0.28);
+      background: #0f172a;
+      border: 2px solid rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       user-select: none;
-    }
-
-    .photo-frame.has-photo {
-      border-style: solid;
-      border-color: rgba(15, 23, 42, 0.08);
-      background: #0f172a;
     }
 
     .photo-frame img {
@@ -321,29 +314,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .upload-placeholder {
-      text-align: center;
-      padding: 16px;
-      color: #78350f;
-    }
-
-    .upload-icon {
-      font-size: 2.2rem;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .upload-text {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .upload-sub {
-      font-size: 0.76rem;
-      opacity: 0.75;
-      margin-top: 3px;
     }
 
     /* Carousel Arrows & Counter */
@@ -402,7 +372,6 @@
       font-size: 1.05rem;
       font-weight: 800;
       color: #0f172a;
-      cursor: text;
       word-break: break-word;
     }
 
@@ -410,39 +379,6 @@
       font-size: 0.8rem;
       color: #475569;
       margin-top: 2px;
-    }
-
-    .caption-input {
-      width: 100%;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 2px solid #f59e0b;
-      background: #fffbeb;
-      color: #0f172a;
-      font-family: inherit;
-    }
-
-    .add-photo-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: #fde68a;
-      color: #78350f;
-      font-size: 1.35rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
-    }
-
-    .add-photo-btn:active {
-      transform: scale(0.92);
     }
 
     /* Bottom Two-Column Cards (Letter + Goals) */
@@ -504,18 +440,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .author-link {
-      background: transparent;
-      border: none;
-      color: #fde68a;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-      min-height: 40px;
-      font-family: inherit;
     }
 
     /* Goals Checklist */
@@ -667,28 +591,6 @@
       min-height: 120px;
     }
 
-    .letter-editor {
-      width: 100%;
-      min-height: 180px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1.5px solid #d97706;
-      background: #fffdf7;
-      color: #3f2e17;
-      font-size: 0.96rem;
-      line-height: 1.55;
-      font-family: inherit;
-      margin-bottom: 12px;
-      resize: vertical;
-    }
-
-    .modal-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -745,9 +647,6 @@
       </g>
     </svg>
   </div>
-
-  <!-- Hidden File Input for Uploading Photos -->
-  <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" />
 
   <div class="container">
     <!-- Header -->
@@ -821,7 +720,7 @@
     </div>
 
     <footer>
-      Made with love for Nayeli
+      Made with love for Nayeli 💖
     </footer>
   </div>
 
@@ -1020,17 +919,17 @@
       }
 
       /* -----------------------------
-         5. Polaroid Gallery + Storage
+         5. Polaroid Gallery
       ----------------------------- */
-      var STORAGE_PHOTOS = "nayeli_2027_mobile_photos_v2";
-      var defaultPhotos = [
+      var photos = [
         {
           id: "p1",
           caption: "Our First Date 🕹️❤️",
           note: "Arcade photo booth strips together",
           badge: "🕹️",
-          multi: true,
-          images: [],
+          images: [
+            "Screenshot 2026-12-31 at 10.02.03 PM.jpg"
+          ],
           currentIndex: 0
         },
         {
@@ -1038,8 +937,18 @@
           caption: "Our Second Date ⛸️💗",
           note: "Ice skating & pink cake pops together",
           badge: "⛸️",
-          multi: true,
-          images: [],
+          images: [
+            "p15.jpg",
+            "p16.jpg",
+            "p17.jpg",
+            "p18.jpg",
+            "p19.jpg",
+            "p20.jpg",
+            "p21.jpg",
+            "p22.jpg",
+            "p23.jpg",
+            "p24.jpg"
+          ],
           currentIndex: 0
         },
         {
@@ -1047,8 +956,14 @@
           caption: "Our Third Date 🍔🎳",
           note: "Dinner, holding hands & photo booth fun",
           badge: "🍔",
-          multi: true,
-          images: [],
+          images: [
+            "p9.jpg",
+            "p10.jpg",
+            "p11.jpg",
+            "p12.jpg",
+            "p13.jpg",
+            "p14.jpg"
+          ],
           currentIndex: 0
         },
         {
@@ -1056,83 +971,23 @@
           caption: "My Favorite Person 💖✨",
           note: "Just being her gorgeous, goofy self",
           badge: "💖",
-          multi: true,
-          images: [],
-          currentIndex: 0
-        },
-        {
-          id: "p5",
-          caption: "New Year's Eve 🥂✨",
-          note: "Welcoming 2027 together",
-          badge: "🥂",
-          multi: true,
-          images: [],
+          images: [
+            "p1.jpg",
+            "p2.jpg",
+            "p3.jpg",
+            "p4.jpg",
+            "p5.jpg",
+            "p6.jpg",
+            "p7.jpg",
+            "p8.jpg"
+          ],
           currentIndex: 0
         }
       ];
 
-      var photos = defaultPhotos;
-      try {
-        var savedPhotos = localStorage.getItem(STORAGE_PHOTOS);
-        if (savedPhotos) {
-          var parsed = JSON.parse(savedPhotos);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            photos = parsed;
-          }
-        }
-      } catch (e) {
-        photos = defaultPhotos;
-      }
-
-      function savePhotos() {
-        try {
-          localStorage.setItem(STORAGE_PHOTOS, JSON.stringify(photos));
-        } catch (e) {
-          showToast("Photo added! (Phone storage full for saving after reload)");
-        }
-      }
-
-      var activePhotoId = null;
-      var photoInput = document.getElementById("photoInput");
-
-      function triggerUpload(id) {
-        activePhotoId = id;
-        photoInput.value = "";
-        photoInput.click();
-      }
-
-      photoInput.addEventListener("change", function (e) {
-        var files = Array.prototype.slice.call(e.target.files || []);
-        if (!files.length || !activePhotoId) return;
-        var target = null;
-        for (var i = 0; i < photos.length; i++) {
-          if (photos[i].id === activePhotoId) {
-            target = photos[i];
-            break;
-          }
-        }
-        if (!target) return;
-
-        var loaded = 0;
-        files.forEach(function (file) {
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            if (!Array.isArray(target.images)) target.images = [];
-            target.images.push(ev.target.result);
-            target.currentIndex = target.images.length - 1;
-            loaded++;
-            if (loaded === files.length) {
-              savePhotos();
-              renderGallery();
-              showToast(files.length > 1 ? "Added " + files.length + " photos! 💖" : "Memory saved to frame! 💖");
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      });
-
       function renderGallery() {
         var grid = document.getElementById("polaroidGrid");
+        if (!grid) return;
         grid.innerHTML = "";
 
         photos.forEach(function (item) {
@@ -1145,10 +1000,9 @@
           card.appendChild(badge);
 
           var frame = document.createElement("div");
-          var hasImages = Array.isArray(item.images) && item.images.length > 0;
-          frame.className = "photo-frame" + (hasImages ? " has-photo" : "");
-          frame.style.cursor = "default";
+          frame.className = "photo-frame";
 
+          var hasImages = Array.isArray(item.images) && item.images.length > 0;
           if (hasImages) {
             var idx = Math.max(0, Math.min(item.currentIndex || 0, item.images.length - 1));
             item.currentIndex = idx;
@@ -1159,43 +1013,35 @@
             frame.appendChild(img);
 
             if (item.images.length > 1) {
-              var prev = document.createElement("button");
-              prev.type = "button";
-              prev.className = "carousel-arrow carousel-prev";
-              prev.textContent = "‹";
-              prev.setAttribute("aria-label", "Previous photo");
-              prev.addEventListener("click", function (ev) {
+              var prevBtn = document.createElement("button");
+              prevBtn.type = "button";
+              prevBtn.className = "carousel-arrow carousel-prev";
+              prevBtn.setAttribute("aria-label", "Previous photo");
+              prevBtn.textContent = "‹";
+              prevBtn.addEventListener("click", function (ev) {
                 ev.stopPropagation();
                 item.currentIndex = (item.currentIndex - 1 + item.images.length) % item.images.length;
-                savePhotos();
                 renderGallery();
               });
+              frame.appendChild(prevBtn);
 
-              var next = document.createElement("button");
-              next.type = "button";
-              next.className = "carousel-arrow carousel-next";
-              next.textContent = "›";
-              next.setAttribute("aria-label", "Next photo");
-              next.addEventListener("click", function (ev) {
+              var nextBtn = document.createElement("button");
+              nextBtn.type = "button";
+              nextBtn.className = "carousel-arrow carousel-next";
+              nextBtn.setAttribute("aria-label", "Next photo");
+              nextBtn.textContent = "›";
+              nextBtn.addEventListener("click", function (ev) {
                 ev.stopPropagation();
                 item.currentIndex = (item.currentIndex + 1) % item.images.length;
-                savePhotos();
                 renderGallery();
               });
+              frame.appendChild(nextBtn);
 
-              var counter = document.createElement("span");
+              var counter = document.createElement("div");
               counter.className = "photo-counter";
-              counter.textContent = (item.currentIndex + 1) + "/" + item.images.length;
-
-              frame.appendChild(prev);
-              frame.appendChild(next);
+              counter.textContent = (idx + 1) + " / " + item.images.length;
               frame.appendChild(counter);
             }
-          } else {
-            var ph = document.createElement("div");
-            ph.className = "upload-placeholder";
-            ph.innerHTML = '<span class="upload-icon">' + (item.badge || '💖') + '</span>';
-            frame.appendChild(ph);
           }
 
           card.appendChild(frame);
@@ -1203,80 +1049,75 @@
           var footer = document.createElement("div");
           footer.className = "polaroid-footer";
 
-          var capArea = document.createElement("div");
-          capArea.className = "caption-area";
+          var captionArea = document.createElement("div");
+          captionArea.className = "caption-area";
 
-          var capEl = document.createElement("div");
-          capEl.className = "polaroid-caption";
-          capEl.textContent = item.caption;
-          capEl.style.cursor = "default";
-          capArea.appendChild(capEl);
+          var cap = document.createElement("div");
+          cap.className = "polaroid-caption";
+          cap.textContent = item.caption;
+          captionArea.appendChild(cap);
 
-          if (item.note) {
-            var noteEl = document.createElement("div");
-            noteEl.className = "polaroid-note";
-            noteEl.textContent = item.note;
-            capArea.appendChild(noteEl);
-          }
+          var note = document.createElement("div");
+          note.className = "polaroid-note";
+          note.textContent = item.note;
+          captionArea.appendChild(note);
 
-          footer.appendChild(capArea);
+          footer.appendChild(captionArea);
           card.appendChild(footer);
           grid.appendChild(card);
         });
       }
 
       /* -----------------------------
-         6. Locked Love Letter Modal
+         6. Permanent Love Letter Modal
       ----------------------------- */
-      var STORAGE_LETTER = "nayeli_2027_letter_v2";
-      var defaultLetter = "Happy new year my loveeeeeee I’m so happy to be with you and I had so much fun being with you and loving you this yearrrr I love you so so so much baby happy new year and I can’t wait for a whole new year with you and experience so much with youuuuu! You are going to be my “first” for everything just like you were my first love, my first kiss, my first girlfriend AND my last, my first girl with whom I have ever felt this way about and I’m excited to experience more “firsts” with you babyyyyyyyy";
-      var savedLetter = defaultLetter;
-      try {
-        var l = localStorage.getItem(STORAGE_LETTER);
-        if (l) savedLetter = l;
-      } catch (e) {}
+      var LOVE_LETTER_TEXT =
+        "Happy New Year 2027, Nayeli! 💖\n\n" +
+        "I couldn't imagine starting a new year without you by my side. " +
+        "From our arcade photo booth strips on our first date, to ice skating and pink cake pops, " +
+        "to every late night laugh and random selfie — you've made this past year the best one of my life.\n\n" +
+        "I genuinely miss you after one second of not seeing you. Thank you for being so gorgeous, goofy, " +
+        "kind, and uniquely you. Here's to making a million more memories together in 2027!\n\n" +
+        "I love you more than words can ever say. ❤️";
 
-      var modal = document.getElementById("letterModal");
+      var letterModal = document.getElementById("letterModal");
       var letterDisplay = document.getElementById("letterDisplay");
 
-      function openLetter() {
+      function openLetterModal() {
         if (!isUnlocked) {
-          showToast("🔒 Locked until midnight on January 1, 2027!");
+          showToast("Unlocks at midnight on January 1, 2027! 🔒");
           return;
         }
-        letterDisplay.textContent = savedLetter;
-        modal.classList.add("open");
+        letterDisplay.textContent = LOVE_LETTER_TEXT;
+        letterModal.classList.add("open");
+        launchFireworks();
       }
 
-      function closeModal() {
-        modal.classList.remove("open");
+      function closeLetterModal() {
+        letterModal.classList.remove("open");
       }
-
-      document.getElementById("openLetterBtn").addEventListener("click", openLetter);
-      document.getElementById("cardLetterBtn").addEventListener("click", openLetter);
-      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeModal();
-      });
 
       /* -----------------------------
-         7. 2027 Together Goals List
+         7. 2027 Together Goals
       ----------------------------- */
-      var STORAGE_GOALS = "nayeli_2027_goals_v3";
+      var STORAGE_GOALS = "nayeli_2027_goals_v1";
       var defaultGoals = [
-        { text: "Love you more", done: false },
-        { text: "Always be there for eachother in our ups and downs", done: false },
-        { text: "Experience “firsts” together", done: false },
-        { text: "HAVE FUNNNNNNN", done: false }
+        { text: "Go on more spontaneous dinner dates", done: false },
+        { text: "Take way more photo booth strips together", done: false },
+        { text: "Try a new ice skating rink or arcade", done: false },
+        { text: "Celebrate another amazing anniversary 💖", done: false }
       ];
+
       var goals = defaultGoals;
       try {
-        var g = localStorage.getItem(STORAGE_GOALS);
-        if (g) {
-          var gp = JSON.parse(g);
-          if (Array.isArray(gp)) goals = gp;
+        var savedGoals = localStorage.getItem(STORAGE_GOALS);
+        if (savedGoals) {
+          var parsedGoals = JSON.parse(savedGoals);
+          if (Array.isArray(parsedGoals)) goals = parsedGoals;
         }
-      } catch (e) {}
+      } catch (e) {
+        goals = defaultGoals;
+      }
 
       function saveGoals() {
         try {
@@ -1286,47 +1127,65 @@
 
       function renderGoals() {
         var list = document.getElementById("goalsList");
+        if (!list) return;
         list.innerHTML = "";
-        goals.forEach(function (goal, idx) {
+        goals.forEach(function (g, index) {
           var li = document.createElement("li");
-          li.className = "goal-item" + (goal.done ? " done" : "");
-          li.addEventListener("click", function () {
-            goals[idx].done = !goals[idx].done;
-            saveGoals();
-            renderGoals();
-          });
+          li.className = "goal-item" + (g.done ? " done" : "");
 
           var check = document.createElement("span");
           check.className = "goal-check";
-          check.textContent = goal.done ? "✓" : "";
+          check.textContent = g.done ? "✓" : "";
 
-          var span = document.createElement("span");
-          span.className = "goal-text";
-          span.textContent = goal.text;
+          var txt = document.createElement("span");
+          txt.className = "goal-text";
+          txt.textContent = g.text;
 
           li.appendChild(check);
-          li.appendChild(span);
+          li.appendChild(txt);
+
+          li.addEventListener("click", function () {
+            goals[index].done = !goals[index].done;
+            saveGoals();
+            renderGoals();
+            if (goals[index].done) popConfetti();
+          });
+
           list.appendChild(li);
         });
       }
 
-      document.getElementById("goalForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var input = document.getElementById("goalInput");
-        var text = input.value.trim();
-        if (!text) return;
-        goals.push({ text: text, done: false });
-        input.value = "";
-        saveGoals();
-        renderGoals();
-        showToast("Added to our 2027 goals! ✨");
-      });
+      var goalForm = document.getElementById("goalForm");
+      var goalInput = document.getElementById("goalInput");
+      if (goalForm) {
+        goalForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var val = (goalInput.value || "").trim();
+          if (!val) return;
+          goals.push({ text: val, done: false });
+          goalInput.value = "";
+          saveGoals();
+          renderGoals();
+          showToast("Goal added to our 2027 list! ✨");
+        });
+      }
 
       /* -----------------------------
-         8. Wire Action Buttons & Start
+         8. Wire Up Buttons & Init
       ----------------------------- */
-      document.getElementById("fireworksBtn").addEventListener("click", launchFireworks);
-      document.getElementById("confettiBtn").addEventListener("click", popConfetti);
+      document.getElementById("openLetterBtn").addEventListener("click", openLetterModal);
+      document.getElementById("cardLetterBtn").addEventListener("click", openLetterModal);
+      document.getElementById("closeModalBtn").addEventListener("click", closeLetterModal);
+      letterModal.addEventListener("click", function (e) {
+        if (e.target === letterModal) closeLetterModal();
+      });
+
+      document.getElementById("fireworksBtn").addEventListener("click", function () {
+        launchFireworks();
+      });
+      document.getElementById("confettiBtn").addEventListener("click", function () {
+        popConfetti();
+      });
 
       initStars();
       updateCountdown();
