@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, My Love! ✨</title>
+  <style>
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f8fafc;
+      background: linear-gradient(180deg, #0a1128 0%, #1c2541 52%, #0b132b 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    /* Animated Starry Background */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff7d6;
+      opacity: 0.7;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Fullscreen Fireworks & Confetti Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Glowing Warm Gold String Lights */
+    .string-lights {
+      position: relative;
+      width: 100%;
+      height: 62px;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .string-lights svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bulb {
+      animation: glowPulse var(--bdur, 2.4s) ease-in-out infinite alternate;
+      animation-delay: var(--bdelay, 0s);
+    }
+
+    @keyframes glowPulse {
+      from { opacity: 0.65; }
+      to { opacity: 1; }
+    }
+
+    /* Main Layout Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 10px 0 22px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 8vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff6cc 0%, #fde047 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+      color: #dbeafe;
+      max-width: 540px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+
+    /* Countdown Glass Box */
+    .countdown-card {
+      margin: 22px auto 18px;
+      max-width: 540px;
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(253, 224, 71, 0.08);
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: rgba(10, 17, 40, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      border-radius: 14px;
+      padding: 10px 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .time-num {
+      font-size: clamp(1.5rem, 6vw, 2.3rem);
+      font-weight: 800;
+      color: #fef08a;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .time-unit {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* Quick Action Buttons */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 34px;
+      max-width: 680px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #1e1b4b;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 800;
+      color: #fef3c7;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    /* Polaroid Photo Gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 420px;
+      margin: 0 auto 44px;
+    }
+
+    @media (min-width: 640px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 720px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1020px;
+      }
+      .polaroid-card:nth-child(odd) {
+        transform: rotate(-1.6deg);
+      }
+      .polaroid-card:nth-child(even) {
+        transform: rotate(1.5deg);
+      }
+      .polaroid-card:hover {
+        transform: rotate(0deg) translateY(-4px);
+      }
+    }
+
+    .polaroid-card {
+      background: #fffdf7;
+      color: #1e293b;
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-badge {
+      position: absolute;
+      top: -12px;
+      right: 10px;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fef3c7;
+      border: 2px dashed rgba(146, 64, 14, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .photo-frame.has-photo {
+      border-style: solid;
+      border-color: rgba(15, 23, 42, 0.08);
+      background: #0f172a;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-placeholder {
+      text-align: center;
+      padding: 16px;
+      color: #78350f;
+    }
+
+    .upload-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .upload-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .upload-sub {
+      font-size: 0.76rem;
+      opacity: 0.75;
+      margin-top: 3px;
+    }
+
+    /* Carousel Arrows & Counter */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(10, 17, 40, 0.76);
+      color: #fde68a;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel-prev { left: 8px; }
+    .carousel-next { right: 8px; }
+
+    .photo-counter {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 17, 40, 0.78);
+      color: #fef3c7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .polaroid-footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .caption-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .polaroid-caption {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: text;
+      word-break: break-word;
+    }
+
+    .polaroid-note {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .caption-input {
+      width: 100%;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 2px solid #f59e0b;
+      background: #fffbeb;
+      color: #0f172a;
+      font-family: inherit;
+    }
+
+    .add-photo-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #fde68a;
+      color: #78350f;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .add-photo-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Bottom Two-Column Cards (Letter + Goals) */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto 36px;
+    }
+
+    @media (min-width: 768px) {
+      .bottom-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 22px 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fef08a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .letter-box {
+      background: rgba(10, 17, 40, 0.55);
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .lock-message {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .letter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .author-link {
+      background: transparent;
+      border: none;
+      color: #fde68a;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 40px;
+      font-family: inherit;
+    }
+
+    /* Goals Checklist */
+    .goals-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(10, 17, 40, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .goal-item:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .goal-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .goal-item.done .goal-check {
+      background: #fde047;
+    }
+
+    .goal-text {
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      flex: 1;
+    }
+
+    .goal-item.done .goal-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .goal-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .goal-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(10, 17, 40, 0.65);
+      color: #f8fafc;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .goal-input::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      padding-top: 12px;
+      opacity: 0.85;
+    }
+
+    /* Parchment Love Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .parchment {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: #3f2e17;
+      border-radius: 20px;
+      padding: 24px 20px;
+      border: 2px solid #d97706;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(120, 53, 15, 0.14);
+      color: #451a03;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .parchment h2 {
+      font-size: 1.45rem;
+      color: #78350f;
+      margin-bottom: 12px;
+      padding-right: 36px;
+    }
+
+    .letter-display {
+      white-space: pre-wrap;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #3f2e17;
+      margin-bottom: 16px;
+      min-height: 120px;
+    }
+
+    .letter-editor {
+      width: 100%;
+      min-height: 180px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      background: #fffdf7;
+      color: #3f2e17;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      font-family: inherit;
+      margin-bottom: 12px;
+      resize: vertical;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fef3c7;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Twinkling Stars -->
+  <div class="stars-layer" id="starsLayer"></div>
+
+  <!-- Full-screen Fireworks & Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Glowing Warm Gold String Lights -->
+  <div class="string-lights" aria-hidden="true">
+    <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <path d="M0,10 Q150,58 300,14 T600,16 T900,14 T1200,10" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="2" />
+      <g>
+        <circle class="bulb" style="--bdur:2.1s;--bdelay:0.1s" cx="75" cy="27" r="6" fill="#fef08a" />
+        <circle class="bulb" style="--bdur:2.8s;--bdelay:0.4s" cx="150" cy="36" r="6" fill="#fde047" />
+        <circle class="bulb" style="--bdur:2.3s;--bdelay:0.7s" cx="225" cy="29" r="6" fill="#fff7d6" />
+        <circle class="bulb" style="--bdur:2.6s;--bdelay:0.2s" cx="375" cy="32" r="6" fill="#fde047" />
+        <circle class="bulb" style="--bdur:2.0s;--bdelay:0.9s" cx="450" cy="40" r="6" fill="#fef08a" />
+        <circle class="bulb" style="--bdur:2.5s;--bdelay:0.5s" cx="525" cy="30" r="6" fill="#fff7d6" />
+        <circle class="bulb" style="--bdur:2.2s;--bdelay:0.3s" cx="675" cy="32" r="6" fill="#fde047" />
+        <circle class="bulb" style="--bdur:2.9s;--bdelay:0.8s" cx="750" cy="40" r="6" fill="#fef08a" />
+        <circle class="bulb" style="--bdur:2.4s;--bdelay:0.1s" cx="825" cy="29" r="6" fill="#fff7d6" />
+        <circle class="bulb" style="--bdur:2.1s;--bdelay:0.6s" cx="975" cy="30" r="6" fill="#fde047" />
+        <circle class="bulb" style="--bdur:2.7s;--bdelay:0.2s" cx="1050" cy="36" r="6" fill="#fef08a" />
+        <circle class="bulb" style="--bdur:2.3s;--bdelay:0.5s" cx="1125" cy="26" r="6" fill="#fff7d6" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hidden File Input for Uploading Photos -->
+  <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" />
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1 class="hero-title">Happy New Year, My Love!</h1>
+      <p class="hero-subtitle">To the girl I couldn’t live without, who I miss after one second of not seeing, and to the genuine love of my life</p>
+    </header>
+
+    <!-- Countdown to January 1, 2027 -->
+    <section class="countdown-card" aria-label="Countdown to 2027">
+      <div class="countdown-label" id="countdownLabel">Countdown to 2027 • Unlocks Love Letter</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">00</div>
+          <div class="time-unit">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-unit">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-unit">Min</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-unit">Sec</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Action Buttons -->
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary" id="openLetterBtn">💌 Open Love Letter</button>
+      <button type="button" class="btn btn-glass" id="fireworksBtn">🎆 Launch Fireworks</button>
+      <button type="button" class="btn btn-glass" id="confettiBtn">🎉 Pop Confetti</button>
+    </div>
+
+    <!-- Polaroid Photo Gallery -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Our Year in Pictures</h2>
+        <p class="section-sub">Our favorite memories together 💖</p>
+      </div>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <!-- Bottom Cards: Locked Love Letter + 2027 Goals -->
+    <div class="bottom-grid">
+      <!-- Love Letter Card -->
+      <section class="glass-card">
+        <h3 class="card-title">💌 My New Year Message to You</h3>
+        <div class="letter-box" id="letterStatusBox">
+          <span class="lock-icon" id="lockIcon">🔒</span>
+          <p class="lock-message" id="lockMessage">Unlocks at midnight on January 1, 2027!</p>
+          <div class="letter-actions">
+            <button type="button" class="btn btn-primary" id="cardLetterBtn">Open Love Letter</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2027 Together Goals -->
+      <section class="glass-card">
+        <h3 class="card-title">✨ Our 2027 Together Goals</h3>
+        <ul class="goals-list" id="goalsList"></ul>
+        <form class="goal-form" id="goalForm">
+          <input type="text" class="goal-input" id="goalInput" placeholder="Add a new 2027 goal..." maxlength="80" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </section>
+    </div>
+
+    <footer>
+      Made with love for Nayeli
+    </footer>
+  </div>
+
+  <!-- Love Letter Modal -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="parchment">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      <h2 id="modalTitle">My Love,</h2>
+      <div class="letter-display" id="letterDisplay"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         1. Helper: Toast Notification
+      ----------------------------- */
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2800);
+      }
+
+      /* -----------------------------
+         2. Twinkling Stars Background
+      ----------------------------- */
+      function initStars() {
+        var layer = document.getElementById("starsLayer");
+        if (!layer) return;
+        var count = window.innerWidth < 600 ? 45 : 85;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+          var s = document.createElement("span");
+          s.className = "star";
+          var size = (Math.random() * 2.4 + 1).toFixed(1);
+          s.style.width = size + "px";
+          s.style.height = size + "px";
+          s.style.left = (Math.random() * 100).toFixed(2) + "%";
+          s.style.top = (Math.random() * 100).toFixed(2) + "%";
+          s.style.setProperty("--dur", (Math.random() * 3 + 2).toFixed(2) + "s");
+          s.style.setProperty("--delay", (Math.random() * 3).toFixed(2) + "s");
+          frag.appendChild(s);
+        }
+        layer.appendChild(frag);
+      }
+
+      /* -----------------------------
+         3. Countdown to Jan 1, 2027
+      ----------------------------- */
+      var TARGET_TIME = new Date("2027-01-01T00:00:00").getTime();
+      var isUnlocked = false;
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = TARGET_TIME - now;
+
+        if (diff <= 0) {
+          isUnlocked = true;
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          document.getElementById("countdownLabel").textContent = "Happy New Year 2027! 🎉 Love Letter Unlocked!";
+          document.getElementById("lockIcon").textContent = "💌";
+          document.getElementById("lockMessage").textContent = "It's 2027! Your New Year love letter is unlocked.";
+          return;
+        }
+
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById("days").textContent = pad(d);
+        document.getElementById("hours").textContent = pad(h);
+        document.getElementById("minutes").textContent = pad(m);
+        document.getElementById("seconds").textContent = pad(s);
+      }
+
+      /* -----------------------------
+         4. Fireworks & Confetti Canvas
+      ----------------------------- */
+      var canvas = document.getElementById("fxCanvas");
+      var ctx = canvas.getContext("2d");
+      var particles = [];
+      var animating = false;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function launchFireworks() {
+        var colors = ["#fde047", "#f59e0b", "#fb7185", "#a78bfa", "#38bdf8", "#fef9c3"];
+        for (var b = 0; b < 3; b++) {
+          var cx = canvas.width * (0.2 + Math.random() * 0.6);
+          var cy = canvas.height * (0.18 + Math.random() * 0.35);
+          for (var i = 0; i < 42; i++) {
+            var angle = Math.random() * Math.PI * 2;
+            var speed = Math.random() * 4.5 + 1.5;
+            particles.push({
+              type: "spark",
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              size: Math.random() * 2.5 + 1.5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              gravity: 0.06
+            });
+          }
+        }
+        startFxLoop();
+      }
+
+      function popConfetti() {
+        var colors = ["#fde047", "#fb7185", "#34d399", "#60a5fa", "#f472b6", "#facc15"];
+        for (var i = 0; i < 90; i++) {
+          particles.push({
+            type: "confetti",
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 80,
+            vx: (Math.random() - 0.5) * 4,
+            vy: Math.random() * 3.5 + 2.5,
+            alpha: 1,
+            size: Math.random() * 7 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            gravity: 0.04,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.18
+          });
+        }
+        startFxLoop();
+      }
+
+      function startFxLoop() {
+        if (animating) return;
+        animating = true;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var i = particles.length - 1; i >= 0; i--) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            if (p.type === "spark") {
+              p.alpha -= 0.016;
+            } else {
+              p.rot += p.vrot;
+              if (p.y > canvas.height + 20) p.alpha = 0;
+            }
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            if (p.type === "spark") {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+            }
+            ctx.restore();
+          }
+          if (particles.length > 0) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            animating = false;
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* -----------------------------
+         5. Polaroid Gallery + Storage
+      ----------------------------- */
+      var STORAGE_PHOTOS = "nayeli_2027_mobile_photos_v2";
+      var defaultPhotos = [
+        {
+          id: "p1",
+          caption: "Our First Date 🕹️❤️",
+          note: "Arcade photo booth strips together",
+          badge: "🕹️",
+          multi: true,
+          images: [],
+          currentIndex: 0
+        },
+        {
+          id: "p2",
+          caption: "Our Second Date ⛸️💗",
+          note: "Ice skating & pink cake pops together",
+          badge: "⛸️",
+          multi: true,
+          images: [],
+          currentIndex: 0
+        },
+        {
+          id: "p3",
+          caption: "Our Third Date 🍔🎳",
+          note: "Dinner, holding hands & photo booth fun",
+          badge: "🍔",
+          multi: true,
+          images: [],
+          currentIndex: 0
+        },
+        {
+          id: "p4",
+          caption: "My Favorite Person 💖✨",
+          note: "Just being her gorgeous, goofy self",
+          badge: "💖",
+          multi: true,
+          images: [],
+          currentIndex: 0
+        },
+        {
+          id: "p5",
+          caption: "New Year's Eve 🥂✨",
+          note: "Welcoming 2027 together",
+          badge: "🥂",
+          multi: true,
+          images: [],
+          currentIndex: 0
+        }
+      ];
+
+      var photos = defaultPhotos;
+      try {
+        var savedPhotos = localStorage.getItem(STORAGE_PHOTOS);
+        if (savedPhotos) {
+          var parsed = JSON.parse(savedPhotos);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            photos = parsed;
+          }
+        }
+      } catch (e) {
+        photos = defaultPhotos;
+      }
+
+      function savePhotos() {
+        try {
+          localStorage.setItem(STORAGE_PHOTOS, JSON.stringify(photos));
+        } catch (e) {
+          showToast("Photo added! (Phone storage full for saving after reload)");
+        }
+      }
+
+      var activePhotoId = null;
+      var photoInput = document.getElementById("photoInput");
+
+      function triggerUpload(id) {
+        activePhotoId = id;
+        photoInput.value = "";
+        photoInput.click();
+      }
+
+      photoInput.addEventListener("change", function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length || !activePhotoId) return;
+        var target = null;
+        for (var i = 0; i < photos.length; i++) {
+          if (photos[i].id === activePhotoId) {
+            target = photos[i];
+            break;
+          }
+        }
+        if (!target) return;
+
+        var loaded = 0;
+        files.forEach(function (file) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (!Array.isArray(target.images)) target.images = [];
+            target.images.push(ev.target.result);
+            target.currentIndex = target.images.length - 1;
+            loaded++;
+            if (loaded === files.length) {
+              savePhotos();
+              renderGallery();
+              showToast(files.length > 1 ? "Added " + files.length + " photos! 💖" : "Memory saved to frame! 💖");
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      function renderGallery() {
+        var grid = document.getElementById("polaroidGrid");
+        grid.innerHTML = "";
+
+        photos.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "polaroid-card";
+
+          var badge = document.createElement("span");
+          badge.className = "polaroid-badge";
+          badge.textContent = item.badge || "✨";
+          card.appendChild(badge);
+
+          var frame = document.createElement("div");
+          var hasImages = Array.isArray(item.images) && item.images.length > 0;
+          frame.className = "photo-frame" + (hasImages ? " has-photo" : "");
+          frame.style.cursor = "default";
+
+          if (hasImages) {
+            var idx = Math.max(0, Math.min(item.currentIndex || 0, item.images.length - 1));
+            item.currentIndex = idx;
+
+            var img = document.createElement("img");
+            img.src = item.images[idx];
+            img.alt = item.caption;
+            frame.appendChild(img);
+
+            if (item.images.length > 1) {
+              var prev = document.createElement("button");
+              prev.type = "button";
+              prev.className = "carousel-arrow carousel-prev";
+              prev.textContent = "‹";
+              prev.setAttribute("aria-label", "Previous photo");
+              prev.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                item.currentIndex = (item.currentIndex - 1 + item.images.length) % item.images.length;
+                savePhotos();
+                renderGallery();
+              });
+
+              var next = document.createElement("button");
+              next.type = "button";
+              next.className = "carousel-arrow carousel-next";
+              next.textContent = "›";
+              next.setAttribute("aria-label", "Next photo");
+              next.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                item.currentIndex = (item.currentIndex + 1) % item.images.length;
+                savePhotos();
+                renderGallery();
+              });
+
+              var counter = document.createElement("span");
+              counter.className = "photo-counter";
+              counter.textContent = (item.currentIndex + 1) + "/" + item.images.length;
+
+              frame.appendChild(prev);
+              frame.appendChild(next);
+              frame.appendChild(counter);
+            }
+          } else {
+            var ph = document.createElement("div");
+            ph.className = "upload-placeholder";
+            ph.innerHTML = '<span class="upload-icon">' + (item.badge || '💖') + '</span>';
+            frame.appendChild(ph);
+          }
+
+          card.appendChild(frame);
+
+          var footer = document.createElement("div");
+          footer.className = "polaroid-footer";
+
+          var capArea = document.createElement("div");
+          capArea.className = "caption-area";
+
+          var capEl = document.createElement("div");
+          capEl.className = "polaroid-caption";
+          capEl.textContent = item.caption;
+          capEl.style.cursor = "default";
+          capArea.appendChild(capEl);
+
+          if (item.note) {
+            var noteEl = document.createElement("div");
+            noteEl.className = "polaroid-note";
+            noteEl.textContent = item.note;
+            capArea.appendChild(noteEl);
+          }
+
+          footer.appendChild(capArea);
+          card.appendChild(footer);
+          grid.appendChild(card);
+        });
+      }
+
+      /* -----------------------------
+         6. Locked Love Letter Modal
+      ----------------------------- */
+      var STORAGE_LETTER = "nayeli_2027_letter_v2";
+      var defaultLetter = "Happy new year my loveeeeeee I’m so happy to be with you and I had so much fun being with you and loving you this yearrrr I love you so so so much baby happy new year and I can’t wait for a whole new year with you and experience so much with youuuuu! You are going to be my “first” for everything just like you were my first love, my first kiss, my first girlfriend AND my last, my first girl with whom I have ever felt this way about and I’m excited to experience more “firsts” with you babyyyyyyyy";
+      var savedLetter = defaultLetter;
+      try {
+        var l = localStorage.getItem(STORAGE_LETTER);
+        if (l) savedLetter = l;
+      } catch (e) {}
+
+      var modal = document.getElementById("letterModal");
+      var letterDisplay = document.getElementById("letterDisplay");
+
+      function openLetter() {
+        if (!isUnlocked) {
+          showToast("🔒 Locked until midnight on January 1, 2027!");
+          return;
+        }
+        letterDisplay.textContent = savedLetter;
+        modal.classList.add("open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      document.getElementById("openLetterBtn").addEventListener("click", openLetter);
+      document.getElementById("cardLetterBtn").addEventListener("click", openLetter);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      /* -----------------------------
+         7. 2027 Together Goals List
+      ----------------------------- */
+      var STORAGE_GOALS = "nayeli_2027_goals_v3";
+      var defaultGoals = [
+        { text: "Love you more", done: false },
+        { text: "Always be there for eachother in our ups and downs", done: false },
+        { text: "Experience “firsts” together", done: false },
+        { text: "HAVE FUNNNNNNN", done: false }
+      ];
+      var goals = defaultGoals;
+      try {
+        var g = localStorage.getItem(STORAGE_GOALS);
+        if (g) {
+          var gp = JSON.parse(g);
+          if (Array.isArray(gp)) goals = gp;
+        }
+      } catch (e) {}
+
+      function saveGoals() {
+        try {
+          localStorage.setItem(STORAGE_GOALS, JSON.stringify(goals));
+        } catch (e) {}
+      }
+
+      function renderGoals() {
+        var list = document.getElementById("goalsList");
+        list.innerHTML = "";
+        goals.forEach(function (goal, idx) {
+          var li = document.createElement("li");
+          li.className = "goal-item" + (goal.done ? " done" : "");
+          li.addEventListener("click", function () {
+            goals[idx].done = !goals[idx].done;
+            saveGoals();
+            renderGoals();
+          });
+
+          var check = document.createElement("span");
+          check.className = "goal-check";
+          check.textContent = goal.done ? "✓" : "";
+
+          var span = document.createElement("span");
+          span.className = "goal-text";
+          span.textContent = goal.text;
+
+          li.appendChild(check);
+          li.appendChild(span);
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById("goalForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("goalInput");
+        var text = input.value.trim();
+        if (!text) return;
+        goals.push({ text: text, done: false });
+        input.value = "";
+        saveGoals();
+        renderGoals();
+        showToast("Added to our 2027 goals! ✨");
+      });
+
+      /* -----------------------------
+         8. Wire Action Buttons & Start
+      ----------------------------- */
+      document.getElementById("fireworksBtn").addEventListener("click", launchFireworks);
+      document.getElementById("confettiBtn").addEventListener("click", popConfetti);
+
+      initStars();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderGallery();
+      renderGoals();
+    })();
+  </script>
+</body>
+</html>
